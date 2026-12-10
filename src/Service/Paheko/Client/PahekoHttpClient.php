@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Paheko\Client;
 
 use App\Service\Paheko\Client\Exception\AdminMemberNotEditableException;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -12,6 +13,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final readonly class PahekoHttpClient implements PahekoClientInterface
 {
     public function __construct(
+        #[Target('pahekoClient')]
         private HttpClientInterface $pahekoClient,
     ) {
     }
