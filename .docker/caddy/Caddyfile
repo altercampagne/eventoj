@@ -1,5 +1,18 @@
 {
-	frankenphp
+	frankenphp {
+		worker {
+			file /var/www/public/index.php
+			num 2
+
+			# Restart the workers when the code or the configuration changes
+			watch /var/www/src/**/*.php
+			watch /var/www/config/**/*.{php,yaml}
+			watch /var/www/templates/**/*.twig
+			watch /var/www/translations/**/*.{xlf,yaml}
+			watch /var/www/.env*
+			watch /var/www/composer.lock
+		}
+	}
 }
 
 eventoj.local {
