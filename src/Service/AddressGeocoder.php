@@ -12,10 +12,12 @@ use Geocoder\Model\Coordinates;
 use Geocoder\Provider\Provider;
 use Geocoder\Query\GeocodeQuery;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 
 final readonly class AddressGeocoder
 {
     public function __construct(
+        #[Target('photonGeocoder')]
         private Provider $photonGeocoder,
         private EntityManagerInterface $em,
         #[Autowire(param: 'kernel.environment')]

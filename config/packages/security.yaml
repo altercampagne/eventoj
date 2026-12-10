@@ -39,7 +39,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/_admin, roles: [ROLE_ADMIN, ROLE_PREPA, ROLE_INSCRIPTIONS, ROLE_STATS, ROLE_ALTERNATIVE_EDITOR] }
+        - { path: ^/_admin, allow_if: "is_granted('ROLE_ADMIN') or is_granted('ROLE_PREPA') or is_granted('ROLE_INSCRIPTIONS') or is_granted('ROLE_STATS') or is_granted('ROLE_ALTERNATIVE_EDITOR')" }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
