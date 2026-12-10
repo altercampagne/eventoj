@@ -49,7 +49,7 @@ class ListController extends AbstractController
             ->leftJoin('a.pictures', 'p')
             ->leftJoin('a.stages', 's')
             ->leftJoin('s.event', 'e')
-            ->orderBy('a.name', 'ASC')
+            ->orderBy('a.name', \SortDirection::Ascending)
         ;
 
         if (null !== $event) {
@@ -73,7 +73,7 @@ class ListController extends AbstractController
             ->from(Event::class, 'e')
             ->leftJoin('e.stages', 's')
             ->leftJoin('e.picture', 'p')
-            ->orderBy('s.date', 'DESC')
+            ->orderBy('s.date', \SortDirection::Descending)
         ;
 
         return $qb->getQuery()->getResult();

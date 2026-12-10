@@ -131,21 +131,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Located
      * @var Collection<int, Registration>
      */
     #[ORM\OneToMany(targetEntity: Registration::class, mappedBy: 'user')]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending])]
     private Collection $registrations;
 
     /**
      * @var Collection<int, Payment>
      */
     #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'payer')]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending])]
     private Collection $payments;
 
     /**
      * @var Collection<int, Companion>
      */
     #[ORM\OneToMany(targetEntity: Companion::class, mappedBy: 'user')]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending])]
     private Collection $companions;
 
     /**
@@ -158,7 +158,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Located
      * @var Collection<int, Membership>
      */
     #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'user', cascade: ['persist'])]
-    #[ORM\OrderBy(['endAt' => 'DESC', 'createdAt' => 'DESC'])]
+    #[ORM\OrderBy(['endAt' => \SortDirection::Descending, 'createdAt' => \SortDirection::Descending])]
     private Collection $memberships;
 
     public function __construct()

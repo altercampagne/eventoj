@@ -59,7 +59,7 @@ class DashboardController extends AbstractController
             ->from(Alternative::class, 'a')
             ->leftJoin('a.pictures', 'p')
             ->where('p.id IS NULL')
-            ->orderBy('a.updatedAt', 'ASC')
+            ->orderBy('a.updatedAt', \SortDirection::Ascending)
             ->setMaxResults(10)
         ;
 

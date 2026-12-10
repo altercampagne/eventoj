@@ -30,7 +30,7 @@ class ShowController extends AbstractController
             ->leftJoin('s.preparers', 'u')
             ->where('e.publishedAt < :now')
             ->andWhere('s.date < :now')
-            ->orderBy('s.date', 'DESC')
+            ->orderBy('s.date', \SortDirection::Descending)
             ->setParameter('now', new \DateTimeImmutable())
         ;
 

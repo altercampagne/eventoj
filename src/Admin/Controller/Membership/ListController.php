@@ -50,7 +50,7 @@ class ListController extends AbstractController
             ->andWhere('m.endAt >= :now')
             ->andWhere('m.canceledAt is null')
             ->setParameter('now', new \DateTimeImmutable())
-            ->orderBy('m.createdAt', 'DESC')
+            ->orderBy('m.createdAt', \SortDirection::Descending)
         ;
 
         return $qb;

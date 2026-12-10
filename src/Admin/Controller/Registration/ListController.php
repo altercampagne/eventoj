@@ -48,7 +48,7 @@ class ListController extends AbstractController
             ->leftJoin('r.user', 'u')
             ->leftJoin('r.event', 'e')
             ->leftJoin('r.stagesRegistrations', 'sr')
-            ->orderBy('r.createdAt', 'DESC')
+            ->orderBy('r.createdAt', \SortDirection::Descending)
         ;
 
         if (null !== $slug = $request->query->get('event')) {
