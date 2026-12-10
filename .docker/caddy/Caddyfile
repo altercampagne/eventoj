@@ -1,0 +1,15 @@
+{
+	frankenphp
+}
+
+eventoj.local {
+	root * /var/www/public
+	encode zstd gzip
+
+	tls /etc/caddy/certs/eventoj.crt /etc/caddy/certs/eventoj.key
+
+	php_server
+}
+
+# Extra sites (e.g. the local S3 proxy) provided by compose.override.yaml
+import /etc/caddy/conf.d/*

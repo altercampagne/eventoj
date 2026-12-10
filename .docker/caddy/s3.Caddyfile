@@ -1,0 +1,11 @@
+s3.eventoj.local {
+	tls /etc/caddy/certs/s3.crt /etc/caddy/certs/s3.key
+
+	request_body {
+		max_size 20MB
+	}
+
+	reverse_proxy s3:9000 {
+		flush_interval -1
+	}
+}

@@ -53,11 +53,8 @@ services:
   php:
     extra_hosts:
       - "s3.eventoj.local:host-gateway"
-
-  nginx:
     volumes:
-      - ./.docker/nginx/s3.conf:/etc/nginx/conf.d/s3.conf
-    command: [nginx-debug, '-g', 'daemon off;']
+      - ./.docker/caddy/s3.Caddyfile:/etc/caddy/conf.d/s3.Caddyfile
 
 volumes:
   s3-data:
