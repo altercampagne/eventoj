@@ -1,6 +1,11 @@
 when@dev: &dev
     # See full configuration: https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#full-default-bundle-configuration
     zenstruck_foundry:
+        # Disabled for now: the lazy user refresh is logged while the user is not initialized yet, which breaks the log processors in tests
+        enable_auto_refresh_with_lazy_objects: false
+        orm:
+            reset:
+                mode: schema
         persistence:
             # Flush only once per call of `PersistentObjectFactory::create()`
             flush_once: true
