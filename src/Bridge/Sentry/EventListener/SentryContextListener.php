@@ -21,15 +21,18 @@ final readonly class SentryContextListener
     #[AsEventListener(event: RequestEvent::class)]
     public function onRequestEvent(): void
     {
-        if (!($user = $this->security->getUser()) instanceof \Symfony\Component\Security\Core\User\UserInterface) {
-            return;
-        }
+        $user = $this->security->getUser();
 
-        if (!$user instanceof User) {
-            return;
-        }
-
+        // Scope::setUser() merges into the existing user: the previous one must
+        // be explicitly removed so it never leaks into the next request when
+        // the process is long-running.
         \Sentry\configureScope(static function (\Sentry\State\Scope $scope) use ($user): void {
+            $scope->removeUser();
+
+            if (!$user instanceof User) {
+                return;
+            }
+
             $scope->setUser([
                 'id' => (string) $user->getId(),
                 'email' => $user->getEmail(),
