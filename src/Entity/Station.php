@@ -14,7 +14,7 @@ final class Station
 
     public function __construct(
         #[Assert\NotNull]
-        #[Assert\Choice([self::TYPE_TRAIN, self::TYPE_BUS])]
+        #[Assert\Choice(choices: [self::TYPE_TRAIN, self::TYPE_BUS])]
         public string $type,
 
         #[Assert\NotNull]

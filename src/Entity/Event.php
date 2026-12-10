@@ -129,21 +129,21 @@ class Event
      * @var Collection<int, Stage>
      */
     #[ORM\OneToMany(targetEntity: Stage::class, mappedBy: 'event', cascade: ['persist'])]
-    #[ORM\OrderBy(['date' => 'ASC'])]
+    #[ORM\OrderBy(['date' => \SortDirection::Ascending])]
     private Collection $stages;
 
     /**
      * @var Collection<int, Registration>
      */
     #[ORM\OneToMany(targetEntity: Registration::class, mappedBy: 'event')]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending])]
     private Collection $registrations;
 
     /**
      * @var Collection<int, EventPicture>
      */
     #[ORM\OneToMany(targetEntity: EventPicture::class, mappedBy: 'event')]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Ascending])]
     private Collection $memberUploadedPictures;
 
     private function __construct(EventType $type)

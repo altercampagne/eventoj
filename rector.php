@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\Config\Level\CodeQualityLevel;
 use Rector\Config\Level\CodingStyleLevel;
@@ -31,8 +30,5 @@ return RectorConfig::configure()
 
         // Cause "$e" is acceptable
         CatchExceptionNameMatchingTypeRector::class,
-
-        // I prefer comparing to null
-        FlipTypeControlToUseExclusiveTypeRector::class,
     ])
 ;

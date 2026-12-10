@@ -72,7 +72,7 @@ class HelloassoSyncPaymentsCommand
         $qb
             ->select('p')
             ->from(Payment::class, 'p')
-            ->orderBy('p.createdAt', 'ASC')
+            ->orderBy('p.createdAt', \SortDirection::Ascending)
         ;
         if (null !== $from) {
             $dateFrom = new \DateTimeImmutable($from);

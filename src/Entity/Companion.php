@@ -98,7 +98,7 @@ class Companion
      * @var Collection<int, Membership>
      */
     #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'companion', cascade: ['persist'])]
-    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    #[ORM\OrderBy(['createdAt' => \SortDirection::Descending])]
     private Collection $memberships;
 
     public function __construct(User $user)

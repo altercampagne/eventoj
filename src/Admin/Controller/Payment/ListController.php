@@ -48,7 +48,7 @@ class ListController extends AbstractController
             ->select('p, m')
             ->from(Payment::class, 'p')
             ->leftJoin('p.payer', 'm')
-            ->orderBy('p.createdAt', 'DESC')
+            ->orderBy('p.createdAt', \SortDirection::Descending)
         ;
 
         if ($status instanceof PaymentStatus) {
