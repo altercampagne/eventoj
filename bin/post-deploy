@@ -4,3 +4,7 @@ set -e
 
 bin/console cache:clear
 bin/console doctrine:migrations:migrate --no-interaction
+
+# Restart the FrankenPHP workers so they boot the new code and the new cache.
+# This is a no-op when FrankenPHP does not run in worker mode.
+curl --fail --silent --show-error --request POST http://localhost:2019/frankenphp/workers/restart
