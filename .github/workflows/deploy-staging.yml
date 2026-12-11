@@ -6,6 +6,12 @@ on:
     branches:
       - main
 
+# Never run two deployments at once: a concurrent cache:clear would delete the
+# compiled container under the other deployment's running console commands.
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
 jobs:
   deploy-staging:
     name: Deploy to staging
