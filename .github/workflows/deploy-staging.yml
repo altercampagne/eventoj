@@ -61,4 +61,12 @@ jobs:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.POST_DEPLOY_REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: ${{ secrets.DOCKER_COMPOSE_EXEC_COMMAND }} bin/post-deploy
+          script: |
+            # The worker must not run while the cache is cleared: it would keep the
+            # old code and lose its compiled container. Stop it first, restart it after.
+            COMPOSE="docker compose -f /home/admin/nextcloud/docker-compose.yml"
+            $COMPOSE stop --timeout 30 eventoj-staging-worker
+            ${{ secrets.DOCKER_COMPOSE_EXEC_COMMAND }} bin/post-deploy
+            status=$?
+            $COMPOSE start eventoj-staging-worker
+            exit $status
