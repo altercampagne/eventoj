@@ -12,13 +12,9 @@ controllers:
 
 charter:
     path: /charte
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-    defaults:
-        template:  'misc/charter.html.twig'
+    template: 'misc/charter.html.twig'
 
 robots:
     path: /robots.txt
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-    defaults:
-        template: 'misc/robots.txt.twig'
-        _format: txt
+    template: 'misc/robots.txt.twig'
+    format: txt
